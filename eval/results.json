@@ -1,0 +1,579 @@
+[
+  {
+    "index": 1,
+    "type": "direct",
+    "question": "How much storage does CloudVault Free include?",
+    "expected_answer": "5 GB",
+    "source": "cloudvault guide s2; CV-01",
+    "status": "answered",
+    "answer": "5 GB",
+    "citations": [
+      {
+        "chunk_id": "cloudvault_faq_dd7851b47f11",
+        "product": "CloudVault",
+        "doc_type": "faq",
+        "source_file": "cloudvault_faq.docx",
+        "section": "Account and plans",
+        "page": null,
+        "snippet": "[Product: CloudVault | FAQ | Category: Account and plans]\nCV-01: How much space do I get for free?\nThe Free plan includes 5 GB."
+      },
+      {
+        "chunk_id": "cloudvault_user_guide_v3_ede5f5833c3d",
+        "product": "CloudVault",
+        "doc_type": "guide",
+        "source_file": "cloudvault_user_guide_v3.pdf",
+        "section": "2. Plans and limits",
+        "page": 1,
+        "snippet": "[Product: CloudVault | Version: 3.2 | Section: 2. Plans and limits]\n\n| Plan | Storage | Max file size | Version history | Trash retention |\n| --- | --- | --- | --- | --- |\n| Free | 5 GB | 2 GB | 7 days | 7 days |\n| Plus | 2 TB | 50 GB | 90 days | 30 days |\n| Business | 5 TB per user | 250 GB | 365 days | 90 days |"
+      }
+    ],
+    "llm_calls": 1
+  },
+  {
+    "index": 2,
+    "type": "direct",
+    "question": "What does error HH-33 mean?",
+    "expected_answer": "Device limit reached",
+    "source": "homehub guide s8",
+    "status": "answered",
+    "answer": "Device limit reached. Remove unused devices or use an X2.",
+    "citations": [
+      {
+        "chunk_id": "homehub_setup_guide_09d97a536902",
+        "product": "HomeHub",
+        "doc_type": "guide",
+        "source_file": "homehub_setup_guide.pdf",
+        "section": "8. Troubleshooting",
+        "page": 2,
+        "snippet": "[Product: HomeHub | Version: 5.4 | Section: 8. Troubleshooting]\n\n| Code | Meaning | Resolution |\n| --- | --- | --- |\n| HH-12 | Wrong Wi-Fi password | Re-enter; passwords are case sensitive |\n| HH-27 | Device pairing timed out | Move closer and reset the device |\n| HH-33 | Device limit reached | Remove unused devices or use an X2 |\n| HH-48 | Firmware update failed | Keep powered and retry after 10 minutes |"
+      }
+    ],
+    "llm_calls": 1
+  },
+  {
+    "index": 3,
+    "type": "paraphrase",
+    "question": "The lamp on my hub is flashing orange. What is wrong?",
+    "expected_answer": "No internet; local automations still run",
+    "source": "HHQ-02; homehub guide s3.2",
+    "status": "answered",
+    "answer": "There is no internet. Check your router. Local automations keep running.",
+    "citations": [
+      {
+        "chunk_id": "homehub_faq_f819a2d54f09",
+        "product": "HomeHub",
+        "doc_type": "faq",
+        "source_file": "homehub_faq.docx",
+        "section": "Setup",
+        "page": null,
+        "snippet": "[Product: HomeHub | FAQ | Category: Setup]\nHHQ-02: The light is blinking orange. Is it broken?\nNo. Blinking amber means there is no internet. Check your router. Local automations keep running."
+      },
+      {
+        "chunk_id": "homehub_setup_guide_42fdd75628d9",
+        "product": "HomeHub",
+        "doc_type": "guide",
+        "source_file": "homehub_setup_guide.pdf",
+        "section": "3. Setup > 3.2 Light indicator",
+        "page": 1,
+        "snippet": "[Product: HomeHub | Version: 5.4 | Section: 3. Setup > 3.2 Light indicator]\n\n| Light | Meaning |\n| --- | --- |\n| Blinking blue | Ready to pair |\n| Solid white | Connected and working |\n| Blinking amber | No internet; local automations still run |\n| Solid red | Hardware or firmware fault |\n| Blinking green | Updating. Do not unplug |"
+      }
+    ],
+    "llm_calls": 1
+  },
+  {
+    "index": 4,
+    "type": "table",
+    "question": "What is the max file size on Business?",
+    "expected_answer": "250 GB (10 GB via web uploader)",
+    "source": "cloudvault guide s2",
+    "status": "answered",
+    "answer": "250 GB",
+    "citations": [
+      {
+        "chunk_id": "cloudvault_user_guide_v3_ede5f5833c3d",
+        "product": "CloudVault",
+        "doc_type": "guide",
+        "source_file": "cloudvault_user_guide_v3.pdf",
+        "section": "2. Plans and limits",
+        "page": 1,
+        "snippet": "[Product: CloudVault | Version: 3.2 | Section: 2. Plans and limits]\n\n| Plan | Storage | Max file size | Version history | Trash retention |\n| --- | --- | --- | --- | --- |\n| Free | 5 GB | 2 GB | 7 days | 7 days |\n| Plus | 2 TB | 50 GB | 90 days | 30 days |\n| Business | 5 TB per user | 250 GB | 365 days | 90 days |"
+      }
+    ],
+    "llm_calls": 1
+  },
+  {
+    "index": 5,
+    "type": "table",
+    "question": "How many casual leave days do contract staff get?",
+    "expected_answer": "4",
+    "source": "peopledesk guide s2.1",
+    "status": "answered",
+    "answer": "4 days per calendar year.",
+    "citations": [
+      {
+        "chunk_id": "peopledesk_hr_faq_f79c713fa55f",
+        "product": "PeopleDesk",
+        "doc_type": "faq",
+        "source_file": "peopledesk_hr_faq.docx",
+        "section": "Leave",
+        "page": null,
+        "snippet": "[Product: PeopleDesk | FAQ | Category: Leave]\nHR-03: I'm a contractor. How many casual leaves do I get?\n4 days per calendar year."
+      },
+      {
+        "chunk_id": "peopledesk_employee_handbook_guide_2ec63c5b7b41",
+        "product": "PeopleDesk",
+        "doc_type": "guide",
+        "source_file": "peopledesk_employee_handbook_guide.pdf",
+        "section": "2. Leave > 2.1 Entitlements (per calendar year)",
+        "page": 1,
+        "snippet": "[Product: PeopleDesk | Updated: 1 April 2026 | Section: 2. Leave > 2.1 Entitlements (per calendar year)]\n\n| Leave type | Full-time | Contract staff | Carry forward |\n| --- | --- | --- | --- |\n| Earned leave | 18 days | 12 days | Up to 30 days total |\n| Sick leave | 10 days | 6 days | None |\n| Casual leave | 7 days | 4 days | None |\n| Parental leave (primary) | 26 weeks | Per contract | Not applicable |\n| Parental leave (secondary) | 4 weeks | Not eligible | Not applicable |"
+      }
+    ],
+    "llm_calls": 1
+  },
+  {
+    "index": 6,
+    "type": "multi-hop",
+    "question": "Can a Plus user upload a 20 GB file in the browser?",
+    "expected_answer": "No, web limit is 10 GB; use desktop client",
+    "source": "cloudvault guide s2",
+    "status": "answered",
+    "answer": "No, the web uploader is limited to 10 GB per file on every paid plan.",
+    "citations": [
+      {
+        "chunk_id": "cloudvault_user_guide_v3_5c6328a717e0",
+        "product": "CloudVault",
+        "doc_type": "guide",
+        "source_file": "cloudvault_user_guide_v3.pdf",
+        "section": "2. Plans and limits",
+        "page": 1,
+        "snippet": "[Product: CloudVault | Version: 3.2 | Section: 2. Plans and limits]\n\nThe web uploader is limited to 10 GB per file on every paid plan. Larger files must be uploaded with\nthe desktop client. The Free plan limit of 2 GB applies to both."
+      },
+      {
+        "chunk_id": "cloudvault_faq_cc7512f42828",
+        "product": "CloudVault",
+        "doc_type": "faq",
+        "source_file": "cloudvault_faq.docx",
+        "section": "Uploading and syncing",
+        "page": null,
+        "snippet": "[Product: CloudVault | FAQ | Category: Uploading and syncing]\nCV-06: Why won't my large video upload?\nThe file may exceed your plan limit, or the 10 GB web uploader limit. Use the desktop client for larger files. The error is CV-204."
+      }
+    ],
+    "llm_calls": 1
+  },
+  {
+    "index": 7,
+    "type": "multi-hop",
+    "question": "A Plus user deleted a file 45 days ago. Can it be restored?",
+    "expected_answer": "No, Plus trash retention is 30 days",
+    "source": "cloudvault guide s2, s6.1",
+    "status": "answered",
+    "answer": "No",
+    "citations": [
+      {
+        "chunk_id": "cloudvault_faq_175d95c185c5",
+        "product": "CloudVault",
+        "doc_type": "faq",
+        "source_file": "cloudvault_faq.docx",
+        "section": "Recovery",
+        "page": null,
+        "snippet": "[Product: CloudVault | FAQ | Category: Recovery]\nCV-14: I deleted a file. Can I get it back?\nYes, from Trash, within 7 days on Free, 30 on Plus and 90 on Business."
+      },
+      {
+        "chunk_id": "cloudvault_user_guide_v3_81ca9aee22a6",
+        "product": "CloudVault",
+        "doc_type": "guide",
+        "source_file": "cloudvault_user_guide_v3.pdf",
+        "section": "7. Changes from version 2.x",
+        "page": 3,
+        "snippet": "[Product: CloudVault | Version: 3.2 | Section: 7. Changes from version 2.x]\n\n| Behaviour | Version 2.x | Version 3.2 |\n| --- | --- | --- |\n| Default link expiry | Never | 30 days |\n| Plus trash retention | 60 days | 30 days |\n| SMS two-factor | Supported | Removed |"
+      }
+    ],
+    "llm_calls": 1
+  },
+  {
+    "index": 8,
+    "type": "version",
+    "question": "How long did CloudVault 2.x keep Plus trash?",
+    "expected_answer": "60 days",
+    "source": "cloudvault guide s7",
+    "status": "answered",
+    "answer": "60 days",
+    "citations": [
+      {
+        "chunk_id": "cloudvault_user_guide_v3_81ca9aee22a6",
+        "product": "CloudVault",
+        "doc_type": "guide",
+        "source_file": "cloudvault_user_guide_v3.pdf",
+        "section": "7. Changes from version 2.x",
+        "page": 3,
+        "snippet": "[Product: CloudVault | Version: 3.2 | Section: 7. Changes from version 2.x]\n\n| Behaviour | Version 2.x | Version 3.2 |\n| --- | --- | --- |\n| Default link expiry | Never | 30 days |\n| Plus trash retention | 60 days | 30 days |\n| SMS two-factor | Supported | Removed |"
+      }
+    ],
+    "llm_calls": 1
+  },
+  {
+    "index": 9,
+    "type": "version",
+    "question": "What hash did PayFlow v1 webhooks use?",
+    "expected_answer": "HMAC-SHA1",
+    "source": "payflow guide s8",
+    "status": "answered",
+    "answer": "HMAC-SHA1",
+    "citations": [
+      {
+        "chunk_id": "payflow_api_developer_guide_cf1432835efc",
+        "product": "PayFlow",
+        "doc_type": "guide",
+        "source_file": "payflow_api_developer_guide.pdf",
+        "section": "8. Migrating from v1",
+        "page": 2,
+        "snippet": "[Product: PayFlow | Version: v2 | Section: 8. Migrating from v1]\n\nIn v1, amounts were decimals and webhooks used HMAC-SHA1. v2 uses integers and\nHMAC-SHA256. v1 will be switched off on 31 March 2027."
+      }
+    ],
+    "llm_calls": 1
+  },
+  {
+    "index": 10,
+    "type": "ambiguous",
+    "question": "How do I reset it?",
+    "expected_answer": "Should ask which product or what to reset",
+    "source": "none",
+    "status": "needs_clarification",
+    "answer": "Which product are you asking about? (e.g., HomeHub)",
+    "citations": [],
+    "llm_calls": 0
+  },
+  {
+    "index": 11,
+    "type": "disambiguation",
+    "question": "What is the retention period for history on HomeHub without a subscription?",
+    "expected_answer": "7 days, local",
+    "source": "homehub guide s6",
+    "status": "answered",
+    "answer": "7 days",
+    "citations": [
+      {
+        "chunk_id": "homehub_setup_guide_edde0e04b2da",
+        "product": "HomeHub",
+        "doc_type": "guide",
+        "source_file": "homehub_setup_guide.pdf",
+        "section": "6. Security and privacy",
+        "page": 2,
+        "snippet": "[Product: HomeHub | Version: 5.4 | Section: 6. Security and privacy]\n\nThe hub stores event history for 7 days locally. With HomeHub Plus subscription, history is kept for\n60 days in the cloud. Enable app lock under Profile, Security. Guests can be given access that\nexpires automatically."
+      },
+      {
+        "chunk_id": "homehub_faq_e85dce54f7da",
+        "product": "HomeHub",
+        "doc_type": "faq",
+        "source_file": "homehub_faq.docx",
+        "section": "Daily use",
+        "page": null,
+        "snippet": "[Product: HomeHub | FAQ | Category: Daily use]\nHHQ-09: How long is history kept?\n7 days, or 60 days with HomeHub Plus."
+      }
+    ],
+    "llm_calls": 1
+  },
+  {
+    "index": 12,
+    "type": "numeric",
+    "question": "What is the INR value of amount 125000 in PayFlow?",
+    "expected_answer": "INR 1,250.00",
+    "source": "payflow guide s1",
+    "status": "answered",
+    "answer": "INR 1250.00",
+    "citations": [
+      {
+        "chunk_id": "payflow_api_developer_guide_5e8ffae0b6f4",
+        "product": "PayFlow",
+        "doc_type": "guide",
+        "source_file": "payflow_api_developer_guide.pdf",
+        "section": "1. Overview",
+        "page": 1,
+        "snippet": "[Product: PayFlow | Version: v2 | Section: 1. Overview]\n\nPayFlow is a REST API for accepting payments. Requests and responses use JSON. Amounts are\nintegers in the smallest currency unit, so 49900 means INR 499.00.\nEnvironment\nBase URL\nKey prefix"
+      }
+    ],
+    "llm_calls": 1
+  },
+  {
+    "index": 13,
+    "type": "conditional",
+    "question": "Is a receipt needed for a INR 500 meal?",
+    "expected_answer": "Yes, above INR 300",
+    "source": "peopledesk guide s4",
+    "status": "answered",
+    "answer": "No",
+    "citations": [
+      {
+        "chunk_id": "peopledesk_hr_faq_1491fdea121e",
+        "product": "PeopleDesk",
+        "doc_type": "faq",
+        "source_file": "peopledesk_hr_faq.docx",
+        "section": "Money",
+        "page": null,
+        "snippet": "[Product: PeopleDesk | FAQ | Category: Money]\nHR-09: I lost a receipt for a INR 250 lunch. Can I claim it?\nYes. Meal receipts are needed only above INR 300."
+      }
+    ],
+    "llm_calls": 1
+  },
+  {
+    "index": 14,
+    "type": "cross-doc",
+    "question": "Compare default history retention in CloudVault Free and HomeHub without a subscription.",
+    "expected_answer": "Both 7 days (CloudVault version history; HomeHub local event history)",
+    "source": "cloudvault guide s2; homehub guide s6",
+    "status": "answered",
+    "answer": "CloudVault Free retains history for 7 days, while HomeHub retains event history for 7 days locally without a subscription.",
+    "citations": [
+      {
+        "chunk_id": "cloudvault_user_guide_v3_ede5f5833c3d",
+        "product": "CloudVault",
+        "doc_type": "guide",
+        "source_file": "cloudvault_user_guide_v3.pdf",
+        "section": "2. Plans and limits",
+        "page": 1,
+        "snippet": "[Product: CloudVault | Version: 3.2 | Section: 2. Plans and limits]\n\n| Plan | Storage | Max file size | Version history | Trash retention |\n| --- | --- | --- | --- | --- |\n| Free | 5 GB | 2 GB | 7 days | 7 days |\n| Plus | 2 TB | 50 GB | 90 days | 30 days |\n| Business | 5 TB per user | 250 GB | 365 days | 90 days |"
+      },
+      {
+        "chunk_id": "homehub_setup_guide_edde0e04b2da",
+        "product": "HomeHub",
+        "doc_type": "guide",
+        "source_file": "homehub_setup_guide.pdf",
+        "section": "6. Security and privacy",
+        "page": 2,
+        "snippet": "[Product: HomeHub | Version: 5.4 | Section: 6. Security and privacy]\n\nThe hub stores event history for 7 days locally. With HomeHub Plus subscription, history is kept for\n60 days in the cloud. Enable app lock under Profile, Security. Guests can be given access that\nexpires automatically."
+      }
+    ],
+    "llm_calls": 1
+  },
+  {
+    "index": 15,
+    "type": "unanswerable",
+    "question": "What is the price of the CloudVault Plus plan?",
+    "expected_answer": "Not in the documents",
+    "source": "none",
+    "status": "not_found",
+    "answer": "I don't know based on the documents.",
+    "citations": [],
+    "llm_calls": 1
+  },
+  {
+    "index": 16,
+    "type": "unanswerable",
+    "question": "Does HomeHub work with solar panels?",
+    "expected_answer": "Not in the documents",
+    "source": "none",
+    "status": "not_found",
+    "answer": "I don't know based on the documents.",
+    "citations": [],
+    "llm_calls": 1
+  },
+  {
+    "index": 17,
+    "type": "unanswerable",
+    "question": "What is Lumenor's international hotel limit?",
+    "expected_answer": "Not in the documents (only domestic)",
+    "source": "none",
+    "status": "not_found",
+    "answer": "I don't know based on the documents.",
+    "citations": [],
+    "llm_calls": 1
+  },
+  {
+    "index": 18,
+    "type": "false premise",
+    "question": "How do I turn on SMS two-factor in CloudVault 3.2?",
+    "expected_answer": "It was removed; use authenticator app or security key",
+    "source": "cloudvault guide s3.2, s7",
+    "status": "answered",
+    "answer": "SMS two-factor authentication is not supported in CloudVault 3.2. You can use an authenticator app or a hardware security key instead.",
+    "citations": [
+      {
+        "chunk_id": "cloudvault_user_guide_v3_3264a2f4235d",
+        "product": "CloudVault",
+        "doc_type": "guide",
+        "source_file": "cloudvault_user_guide_v3.pdf",
+        "section": "3. Installation and first sign-in > 3.2 Two-factor authentication",
+        "page": 1,
+        "snippet": "[Product: CloudVault | Version: 3.2 | Section: 3. Installation and first sign-in > 3.2 Two-factor authentication]\n\nOpen Settings, then Security, then Two-factor authentication. You can use an authenticator app or\na hardware security key. SMS codes are not supported. Save the ten recovery codes; each works\nonce."
+      },
+      {
+        "chunk_id": "cloudvault_faq_4ae93c135cd5",
+        "product": "CloudVault",
+        "doc_type": "faq",
+        "source_file": "cloudvault_faq.docx",
+        "section": "Account and plans",
+        "page": null,
+        "snippet": "[Product: CloudVault | FAQ | Category: Account and plans]\nCV-05: Can I use SMS for two-factor authentication?\nNo. SMS was removed in version 3. Use an authenticator app or security key."
+      },
+      {
+        "chunk_id": "cloudvault_user_guide_v3_81ca9aee22a6",
+        "product": "CloudVault",
+        "doc_type": "guide",
+        "source_file": "cloudvault_user_guide_v3.pdf",
+        "section": "7. Changes from version 2.x",
+        "page": 3,
+        "snippet": "[Product: CloudVault | Version: 3.2 | Section: 7. Changes from version 2.x]\n\n| Behaviour | Version 2.x | Version 3.2 |\n| --- | --- | --- |\n| Default link expiry | Never | 30 days |\n| Plus trash retention | 60 days | 30 days |\n| SMS two-factor | Supported | Removed |"
+      }
+    ],
+    "llm_calls": 1
+  },
+  {
+    "index": 19,
+    "type": "direct",
+    "question": "What does SI-31 mean?",
+    "expected_answer": "Out of memory",
+    "source": "shipit guide s8",
+    "status": "answered",
+    "answer": "Out of memory",
+    "citations": [
+      {
+        "chunk_id": "shipit_deployment_user_guide_6399b7fdd680",
+        "product": "ShipIt",
+        "doc_type": "guide",
+        "source_file": "shipit_deployment_user_guide.pdf",
+        "section": "8. Troubleshooting",
+        "page": 2,
+        "snippet": "[Product: ShipIt | Version: 4.0 | Section: 8. Troubleshooting]\n\n| Code | Meaning | Resolution |\n| --- | --- | --- |\n| SI-10 | Build failed | Read the build log |\n| SI-22 | Health check failed | Check port and health_path |\n| SI-31 | Out of memory | Raise memory or fix the leak |\n| SI-45 | Approval missing | Ask a second engineer to approve |"
+      }
+    ],
+    "llm_calls": 1
+  },
+  {
+    "index": 20,
+    "type": "multi-hop",
+    "question": "Can I release to production on Sunday with a colleague approval?",
+    "expected_answer": "No, frozen; emergency needs on-call lead",
+    "source": "shipit guide s5",
+    "status": "answered",
+    "answer": "No, there is a freeze from Friday 18:00 to Monday 09:00.",
+    "citations": [
+      {
+        "chunk_id": "shipit_deployment_user_guide_c4733502b39f",
+        "product": "ShipIt",
+        "doc_type": "guide",
+        "source_file": "shipit_deployment_user_guide.pdf",
+        "section": "5. Production rules",
+        "page": 1,
+        "snippet": "[Product: ShipIt | Version: 4.0 | Section: 5. Production rules]\n\nProduction deployments need one approval from someone other than the author. There is a freeze\nfrom Friday 18:00 to Monday 09:00. Emergency releases during a freeze need the on-call lead."
+      }
+    ],
+    "llm_calls": 1
+  },
+  {
+    "index": 21,
+    "type": "table",
+    "question": "What is the default memory per ShipIt replica?",
+    "expected_answer": "512 MB",
+    "source": "shipit guide s3",
+    "status": "answered",
+    "answer": "512 MB",
+    "citations": [
+      {
+        "chunk_id": "shipit_deployment_user_guide_dc1b52481e94",
+        "product": "ShipIt",
+        "doc_type": "guide",
+        "source_file": "shipit_deployment_user_guide.pdf",
+        "section": "3. Configuration",
+        "page": 1,
+        "snippet": "[Product: ShipIt | Version: 4.0 | Section: 3. Configuration]\n\n| Field | Meaning | Default |\n| --- | --- | --- |\n| name | Service name | Repository name |\n| port | Port the service listens on | 8080 |\n| replicas | Running copies | 2 |\n| health_path | Health check endpoint | /healthz |\n| memory | Memory per replica | 512 MB |"
+      }
+    ],
+    "llm_calls": 1
+  },
+  {
+    "index": 22,
+    "type": "disambiguation",
+    "question": "How long does a SwiftCart refund take?",
+    "expected_answer": "5 to 7 working days after inspection",
+    "source": "SC-09",
+    "status": "answered",
+    "answer": "Within 5 to 7 working days after the item passes inspection.",
+    "citations": [
+      {
+        "chunk_id": "swiftcart_returns_faq_4247b4fa3ea1",
+        "product": "SwiftCart",
+        "doc_type": "faq",
+        "source_file": "swiftcart_returns_faq.docx",
+        "section": "Refunds and orders",
+        "page": null,
+        "snippet": "[Product: SwiftCart | FAQ | Category: Refunds and orders]\nSC-09: When will I get my refund?\nWithin 5 to 7 working days after the item passes inspection."
+      }
+    ],
+    "llm_calls": 1
+  },
+  {
+    "index": 23,
+    "type": "conditional",
+    "question": "Is SkyLine flight change free on Flex?",
+    "expected_answer": "No change fee, fare difference applies",
+    "source": "SK-08",
+    "status": "answered",
+    "answer": "Yes, Flex changes are free but the fare difference still applies.",
+    "citations": [
+      {
+        "chunk_id": "skyline_airlines_faq_0e9ca4a2065d",
+        "product": "Skyline Airlines",
+        "doc_type": "faq",
+        "source_file": "skyline_airlines_faq.docx",
+        "section": "Changes",
+        "page": null,
+        "snippet": "[Product: Skyline Airlines | FAQ | Category: Changes]\nSK-08: Can I change my flight?\nSaver changes cost INR 2,500 plus any fare difference. Flex changes are free but the fare difference still applies."
+      }
+    ],
+    "llm_calls": 1
+  },
+  {
+    "index": 24,
+    "type": "paraphrase",
+    "question": "Someone stole my bank card, what now?",
+    "expected_answer": "Block it in the app or by phone",
+    "source": "UB-01",
+    "status": "answered",
+    "answer": "Block it immediately in the app under Cards, or call the number on the bank's website.",
+    "citations": [
+      {
+        "chunk_id": "urbanbank_cards_faq_e19ab114aacc",
+        "product": "UrbanBank",
+        "doc_type": "faq",
+        "source_file": "urbanbank_cards_faq.docx",
+        "section": "Lost cards and security",
+        "page": null,
+        "snippet": "[Product: UrbanBank | FAQ | Category: Lost cards and security]\nUB-01: I lost my card. What should I do first?\nBlock it immediately in the app under Cards, or call the number on the bank's website."
+      }
+    ],
+    "llm_calls": 1
+  },
+  {
+    "index": 25,
+    "type": "unanswerable",
+    "question": "What is the Greenfield MBA tuition fee?",
+    "expected_answer": "Not in the documents",
+    "source": "none",
+    "status": "not_found",
+    "answer": "I don't know based on the documents.",
+    "citations": [],
+    "llm_calls": 1
+  },
+  {
+    "index": 26,
+    "type": "multi-hop",
+    "question": "Are accident related dental costs covered in the first week of a SecureLife policy?",
+    "expected_answer": "Yes, accidents from day one and dental after accident",
+    "source": "SL-02, SL-03",
+    "status": "answered",
+    "answer": "No",
+    "citations": [
+      {
+        "chunk_id": "securelife_insurance_faq_96c4f0675ae1",
+        "product": "SecureLife Insurance",
+        "doc_type": "faq",
+        "source_file": "securelife_insurance_faq.docx",
+        "section": "Coverage",
+        "page": null,
+        "snippet": "[Product: SecureLife Insurance | FAQ | Category: Coverage]\nSL-02: Is there a waiting period?\n30 days for illness, 2 years for listed procedures and 3 years for pre-existing conditions. Accidents are covered from day one."
+      }
+    ],
+    "llm_calls": 1
+  }
+]

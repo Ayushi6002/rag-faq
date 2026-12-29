@@ -19,10 +19,10 @@
   - Prefix each chunk with product, version, and section path.
 - **All chunks**: `chunk_id` (stable across runs), `product`, `doc_type` (`faq` or `guide`), `version` or `date`, `source_file`, `section`, `page` (guides only).
 
-## LLM Provider (Ollama with API Key)
-- Read `OLLAMA_BASE_URL` (default `https://ollama.com`), `OLLAMA_API_KEY`, and `OLLAMA_MODEL` from `.env`.
-- Call native `/api/chat` with `Authorization: Bearer <key>` and `stream: false`. Read reply from `message.content`.
-- Do not rely on `format` parameter (Ollama Cloud does not support structured outputs). Ask for JSON in the prompt, validate with Pydantic, retry once, then return `rejected` status.
+## LLM Provider (Remote Ollama Gateway)
+- Read `OLLAMA_BASE_URL` and `OLLAMA_API_KEY` from `.env` (no `OLLAMA_MODEL` required by the gateway).
+- Send `POST` to `OLLAMA_BASE_URL` with `apikey` header, `prompt`, `max_tokens`, `temperature: 0.0`, `stream: false`. Strip `<think>...</think>` if present.
+- Ask for JSON in the prompt, validate with Pydantic, retry once, then return `rejected` status.
 - Never print or log the API key, and never send it to the browser.
 - Embeddings and reranking run locally.
 

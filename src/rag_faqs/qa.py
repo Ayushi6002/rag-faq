@@ -23,7 +23,7 @@ AMBIGUOUS_GENERIC_RE = re.compile(
     r"\b(reset|restart|cancel|refund|delete|install|configure|upgrade|login|sign in)\b",
     re.IGNORECASE,
 )
-NUMBER_RE = re.compile(r"\b\d+(?:[.,]\d+)?\b")
+NUMBER_RE = re.compile(r"\b\d{1,3}(?:,\d{3})*(?:\.\d+)?\b|\b\d+(?:\.\d+)?\b")
 
 
 class Citation(BaseModel):

@@ -46,7 +46,13 @@ def _format_markdown_table(rows: list[list[str | None]]) -> tuple[str, list[str]
     """Format extracted table rows as a Markdown table, returning (full_md, row_lines)."""
     cleaned: list[list[str]] = []
     for row in rows:
-        cells = [(c or "").replace("\n", " ").strip() for c in row]
+        cells: list[str] = []
+        for c in row:
+            raw_c = (c or "").strip()
+            if "http://" in raw_c or "https://" in raw_c:
+                cells.append(raw_c.replace("\n", ""))
+            else:
+                cells.append(raw_c.replace("\n", " "))
         if any(cells):
             cleaned.append(cells)
     if not cleaned:

@@ -170,3 +170,19 @@ def test_conversion_rejects_1_for_125000() -> None:
         "What is the INR value of amount 125000 in PayFlow?",
         ["49900 means INR 499.00"],
     )
+
+
+def test_number_re_parses_comma_decimal_as_one_number() -> None:
+    from rag_faqs.qa import _is_number_supported, _numbers_in_text
+
+    assert _numbers_in_text("INR 1,250.00") == ["1,250.00"]
+    assert _is_number_supported(
+        "1,250.00",
+        "What is the INR value of amount 125000 in PayFlow?",
+        ["49900 means INR 499.00"],
+    )
+    assert not _is_number_supported(
+        "1,250.99",
+        "What is the INR value of amount 125000 in PayFlow?",
+        ["49900 means INR 499.00"],
+    )

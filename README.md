@@ -42,7 +42,7 @@ uv run pytest -q
   - 4 modes: `bm25`, `vector`, `hybrid` (RRF, `k=60`), `hybrid_rerank` (RRF + `cross-encoder/ms-marco-MiniLM-L-6-v2`, default).
 - **Generation & Validation (`src/rag_faqs/llm.py`, `qa.py`):**
   - `LLMProvider` interface with `OllamaProvider` (remote gateway) and `MockLLMProvider` (offline tests).
-  - Ambiguity check (`needs_clarification`), unknown-product check (`not_found`), JSON parsing, citation ID verification, and `Decimal` whole-number + paise-to-INR conversion validation (1 retry, then `rejected`).
+  - Ambiguity check (`needs_clarification`), JSON parsing, citation ID verification, and `Decimal` whole-number + paise-to-INR conversion validation (1 retry, then `rejected`).
 - **API & UI (`src/rag_faqs/api.py`, `static/index.html`):** FastAPI serving `/`, `/api/ask`, `/api/filters`, `/api/health`. Plain HTML/CSS/JS with dark/light themes, `Ctrl+Enter` submit, expandable citations, and a collapsible retrieved-chunks debug panel.
 
 ---
@@ -51,7 +51,7 @@ uv run pytest -q
 - **FAQs (`python-docx`):** One chunk per Q&A pair (Heading 1 = `category`, Heading 2 = `ID: question`). No overlap or merging. Prefixed with `[Product: <product> | FAQ | Category: <category>]`.
 - **Guides (`PyMuPDF` + `pdfplumber`):**
   - Footers removed by bottom-margin position (`y0 >= page_height - 55`) and regex on every page.
-  - Tables extracted via `pdfplumber` as Markdown tables; overlapping `PyMuPDF` text blocks excluded so tables are not duplicated as loose text.
+  - Tables extracted via `pdfplumber` as Markdown tables; overlapping `PyMuPDF` text blocks excluded to limit duplication (some header text can still leak, e.g. the PayFlow "1. Overview" chunk).
   - Split by heading hierarchy (target ≤ 400 tokens, hard max 450 tokens using `BAAI/bge-base-en-v1.5` tokenizer), keeping numbered steps and warnings together where they fit.
   - Prefixed with `[Product: <product> | Version/Updated | Section: <section>]`.
 
@@ -90,6 +90,7 @@ Run with `hybrid_rerank` (`top_k=5`) through the real gateway (1 LLM call per an
 ---
 
 ## 6. Limitations
+- **Lenient grading:** 24/26 is scored on the core answer; five passing answers omit a secondary detail from the expected answer.
 - **Small test set:** 26 questions is a small evaluation set and does not cover all edge cases.
 - **Iterative development:** Evidence strings, prompts, and code were revised during testing.
 - **Loose evidence strings:** Some evidence strings in `source_mapping.json` are short (e.g., `"5 GB"`).

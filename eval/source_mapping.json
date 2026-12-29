@@ -1,0 +1,342 @@
+[
+  {
+    "type": "direct",
+    "question": "How much storage does CloudVault Free include?",
+    "source": "cloudvault guide s2; CV-01",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "Free | 5 GB",
+          "5 GB"
+        ],
+        "chunk_ids": [
+          "cloudvault_faq_dd7851b47f11",
+          "cloudvault_user_guide_v3_ede5f5833c3d"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "direct",
+    "question": "What does error HH-33 mean?",
+    "source": "homehub guide s8",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "HH-33 | Device limit reached"
+        ],
+        "chunk_ids": [
+          "homehub_setup_guide_09d97a536902"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paraphrase",
+    "question": "The lamp on my hub is flashing orange. What is wrong?",
+    "source": "HHQ-02; homehub guide s3.2",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "No internet"
+        ],
+        "chunk_ids": [
+          "homehub_faq_f819a2d54f09",
+          "homehub_setup_guide_42fdd75628d9"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "table",
+    "question": "What is the max file size on Business?",
+    "source": "cloudvault guide s2",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "Business | 5 TB per user | 250 GB"
+        ],
+        "chunk_ids": [
+          "cloudvault_user_guide_v3_ede5f5833c3d"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "table",
+    "question": "How many casual leave days do contract staff get?",
+    "source": "peopledesk guide s2.1",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "4 days per calendar year"
+        ],
+        "chunk_ids": [
+          "peopledesk_hr_faq_f79c713fa55f"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "multi-hop",
+    "question": "Can a Plus user upload a 20 GB file in the browser?",
+    "source": "cloudvault guide s2",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "web uploader is limited to 10 GB"
+        ],
+        "chunk_ids": [
+          "cloudvault_user_guide_v3_5c6328a717e0"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "multi-hop",
+    "question": "A Plus user deleted a file 45 days ago. Can it be restored?",
+    "source": "cloudvault guide s2, s6.1",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "Plus 2 TB 50 GB 90 days 30 days",
+          "30 on Plus"
+        ],
+        "chunk_ids": [
+          "cloudvault_faq_175d95c185c5",
+          "cloudvault_user_guide_v3_ede5f5833c3d"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "version",
+    "question": "How long did CloudVault 2.x keep Plus trash?",
+    "source": "cloudvault guide s7",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "60 days"
+        ],
+        "chunk_ids": [
+          "cloudvault_user_guide_v3_81ca9aee22a6"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "version",
+    "question": "What hash did PayFlow v1 webhooks use?",
+    "source": "payflow guide s8",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "HMAC-SHA1"
+        ],
+        "chunk_ids": [
+          "payflow_api_developer_guide_cf1432835efc"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "disambiguation",
+    "question": "What is the retention period for history on HomeHub without a subscription?",
+    "source": "homehub guide s6",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "7 days locally"
+        ],
+        "chunk_ids": [
+          "homehub_setup_guide_edde0e04b2da"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "numeric",
+    "question": "What is the INR value of amount 125000 in PayFlow?",
+    "source": "payflow guide s1",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "49900 means INR 499.00"
+        ],
+        "chunk_ids": [
+          "payflow_api_developer_guide_5e8ffae0b6f4"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "conditional",
+    "question": "Is a receipt needed for a INR 500 meal?",
+    "source": "peopledesk guide s4",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "above INR 300"
+        ],
+        "chunk_ids": [
+          "peopledesk_hr_faq_1491fdea121e",
+          "peopledesk_employee_handbook_guide_5a2ce20010c5"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "cross-doc",
+    "question": "Compare default history retention in CloudVault Free and HomeHub without a subscription.",
+    "source": "cloudvault guide s2; homehub guide s6",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "Free 5 GB 2 GB 7 days",
+          "7 days on Free"
+        ],
+        "chunk_ids": [
+          "cloudvault_faq_175d95c185c5",
+          "cloudvault_user_guide_v3_ede5f5833c3d"
+        ]
+      },
+      {
+        "evidence_options": [
+          "7 days locally"
+        ],
+        "chunk_ids": [
+          "homehub_setup_guide_edde0e04b2da"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "false premise",
+    "question": "How do I turn on SMS two-factor in CloudVault 3.2?",
+    "source": "cloudvault guide s3.2, s7",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "SMS codes are not supported"
+        ],
+        "chunk_ids": [
+          "cloudvault_user_guide_v3_3264a2f4235d"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "direct",
+    "question": "What does SI-31 mean?",
+    "source": "shipit guide s8",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "SI-31 Out of memory"
+        ],
+        "chunk_ids": [
+          "shipit_deployment_user_guide_6399b7fdd680"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "multi-hop",
+    "question": "Can I release to production on Sunday with a colleague approval?",
+    "source": "shipit guide s5",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "on-call lead"
+        ],
+        "chunk_ids": [
+          "shipit_faq_d18d1b535111",
+          "shipit_deployment_user_guide_c4733502b39f"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "table",
+    "question": "What is the default memory per ShipIt replica?",
+    "source": "shipit guide s3",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "512 MB"
+        ],
+        "chunk_ids": [
+          "shipit_deployment_user_guide_dc1b52481e94"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "disambiguation",
+    "question": "How long does a SwiftCart refund take?",
+    "source": "SC-09",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "5 to 7 working days"
+        ],
+        "chunk_ids": [
+          "swiftcart_returns_faq_4247b4fa3ea1"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "conditional",
+    "question": "Is SkyLine flight change free on Flex?",
+    "source": "SK-08",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "fare difference"
+        ],
+        "chunk_ids": [
+          "skyline_airlines_faq_0e9ca4a2065d"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paraphrase",
+    "question": "Someone stole my bank card, what now?",
+    "source": "UB-01",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "Block it"
+        ],
+        "chunk_ids": [
+          "urbanbank_cards_faq_e19ab114aacc"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "multi-hop",
+    "question": "Are accident related dental costs covered in the first week of a SecureLife policy?",
+    "source": "SL-02, SL-03",
+    "required_facts": [
+      {
+        "evidence_options": [
+          "accidents"
+        ],
+        "chunk_ids": [
+          "securelife_insurance_faq_96c4f0675ae1"
+        ]
+      },
+      {
+        "evidence_options": [
+          "dental"
+        ],
+        "chunk_ids": [
+          "securelife_insurance_faq_9108a82531b5"
+        ]
+      }
+    ]
+  }
+]

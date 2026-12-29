@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cited RAG Assistant</title>
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #0f1117;
+      --surface: #181b24;
+      --border: #2a2f3d;
+      --text: #e6e8ef;
+      --muted: #9aa3b2;
+      --accent: #4f8cff;
+      --accent-hover: #3b78eb;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --info: #64748b;
+      --err: #ef4444;
+    }
+    :root[data-theme="light"] {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --border: #d9e0ea;
+      --text: #161b26;
+      --muted: #5c667a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --info: #475569;
+      --err: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: 1.35rem; margin: 0; }
+    button {
+      cursor: pointer;
+      font: inherit;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    button.primary:hover { background: var(--accent-hover); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      resize: vertical;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+    }
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hint { font-size: 0.8rem; color: var(--muted); }
+    .examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .examples button {
+      font-size: 0.82rem;
+      padding: 5px 10px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: #fff;
+    }
+    .badge-answered { background: var(--ok); }
+    .badge-needs_clarification { background: var(--warn); }
+    .badge-not_found { background: var(--info); }
+    .badge-rejected, .badge-error { background: var(--err); }
+    .answer-text {
+      white-space: pre-wrap;
+      margin: 12px 0 0;
+      font-size: 1rem;
+    }
+    details {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-top: 8px;
+      background: var(--bg);
+    }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+    .meta { font-size: 0.8rem; color: var(--muted); margin: 4px 0; }
+    pre.snippet {
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 0.88rem;
+      margin: 6px 0 0;
+    }
+    .empty { color: var(--muted); text-align: center; padding: 24px 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Cited RAG Assistant</h1>
+      <button id="theme-toggle" type="button">Light theme</button>
+    </header>
+
+    <div class="card">
+      <textarea id="question" placeholder="Ask a question about CloudVault, HomeHub, PayFlow, PeopleDesk, ShipIt... (Ctrl+Enter to submit)"></textarea>
+      <div class="controls">
+        <div class="field">
+          <label for="product">Product</label>
+          <select id="product"><option value="">Auto-detect</option></select>
+        </div>
+        <div class="field">
+          <label for="doc-type">Doc type</label>
+          <select id="doc-type">
+            <option value="">All</option>
+            <option value="faq">FAQ</option>
+            <option value="guide">Guide</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mode">Retrieval mode</label>
+          <select id="mode">
+            <option value="hybrid_rerank" selected>hybrid_rerank</option>
+            <option value="hybrid">hybrid</option>
+            <option value="vector">vector</option>
+            <option value="bm25">bm25</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="top-k">top_k</label>
+          <input id="top-k" type="number" min="1" max="20" value="5" />
+        </div>
+      </div>
+      <div class="actions">
+        <span class="hint">Press Ctrl+Enter to submit</span>
+        <button id="submit-btn" class="primary" type="button">Ask</button>
+      </div>
+    </div>
+
+    <div class="examples" id="examples"></div>
+
+    <div id="result" class="card">
+      <div class="empty">Ask a question or click an example above to get started.</div>
+    </div>
+  </div>
+
+  <script>
+    const EXAMPLES = [
+      "How much space does CloudVault Free give?",
+      "What does error HH-33 mean?",
+      "What is the INR value of amount 125000 in PayFlow?",
+      "How many casual leave days do contract staff get?",
+      "How do I reset it?",
+      "What is the refund policy for NoteFlow?"
+    ];
+
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("theme-toggle");
+    const savedTheme = localStorage.getItem("theme") || "dark";
+    root.setAttribute("data-theme", savedTheme);
+    themeBtn.textContent = savedTheme === "dark" ? "Light theme" : "Dark theme";
+    themeBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+      themeBtn.textContent = next === "dark" ? "Light theme" : "Dark theme";
+    });
+
+    const qEl = document.getElementById("question");
+    const productEl = document.getElementById("product");
+    const docTypeEl = document.getElementById("doc-type");
+    const modeEl = document.getElementById("mode");
+    const topKEl = document.getElementById("top-k");
+    const submitBtn = document.getElementById("submit-btn");
+    const resultEl = document.getElementById("result");
+    const examplesEl = document.getElementById("examples");
+
+    EXAMPLES.forEach((ex) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = ex;
+      b.addEventListener("click", () => {
+        qEl.value = ex;
+        askQuestion();
+      });
+      examplesEl.appendChild(b);
+    });
+
+    fetch("/api/filters")
+      .then((r) => r.json())
+      .then((data) => {
+        (data.products || []).forEach((p) => {
+          const opt = document.createElement("option");
+          opt.value = p;
+          opt.textContent = p;
+          productEl.appendChild(opt);
+        });
+      })
+      .catch(() => {});
+
+    qEl.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.key === "Enter") {
+        e.preventDefault();
+        askQuestion();
+      }
+    });
+    submitBtn.addEventListener("click", askQuestion);
+
+    function clearEl(el) {
+      while (el.firstChild) el.removeChild(el.firstChild);
+    }
+
+    function renderResponse(data) {
+      clearEl(resultEl);
+      const badge = document.createElement("span");
+      badge.className = "badge badge-" + data.status;
+      badge.textContent = data.status.replace("_", " ");
+      resultEl.appendChild(badge);
+
+      const ans = document.createElement("div");
+      ans.className = "answer-text";
+      ans.textContent = data.answer || "";
+      resultEl.appendChild(ans);
+
+      if (data.citations && data.citations.length > 0) {
+        const h = document.createElement("div");
+        h.className = "meta";
+        h.style.marginTop = "14px";
+        h.textContent = "Citations (" + data.citations.length + "):";
+        resultEl.appendChild(h);
+
+        data.citations.forEach((c, idx) => {
+          const det = document.createElement("details");
+          const sum = document.createElement("summary");
+          sum.textContent = "[" + (idx + 1) + "] " + c.source_file + " — " + c.section + (c.page ? " (p. " + c.page + ")" : "");
+          det.appendChild(sum);
+
+          const meta = document.createElement("div");
+          meta.className = "meta";
+          meta.textContent = "chunk_id: " + c.chunk_id + " | product: " + c.product + " | doc_type: " + c.doc_type;
+          det.appendChild(meta);
+
+          const pre = document.createElement("pre");
+          pre.className = "snippet";
+          pre.textContent = c.snippet || "";
+          det.appendChild(pre);
+          resultEl.appendChild(det);
+        });
+      }
+
+      if (data.retrieved && data.retrieved.length > 0) {
+        const panel = document.createElement("details");
+        panel.style.marginTop = "14px";
+        const sum = document.createElement("summary");
+        sum.textContent = "Retrieved chunks (" + data.retrieved.length + ")";
+        panel.appendChild(sum);
+
+        data.retrieved.forEach((r) => {
+          const row = document.createElement("div");
+          row.style.marginTop = "8px";
+          const meta = document.createElement("div");
+          meta.className = "meta";
+          meta.textContent = "#" + r.rank + " (score=" + Number(r.score).toFixed(4) + ") " + r.chunk.chunk_id + " | " + r.chunk.source_file;
+          row.appendChild(meta);
+          const pre = document.createElement("pre");
+          pre.className = "snippet";
+          pre.textContent = r.chunk.text || "";
+          row.appendChild(pre);
+          panel.appendChild(row);
+        });
+        resultEl.appendChild(panel);
+      }
+    }
+
+    async function askQuestion() {
+      const question = qEl.value.trim();
+      if (!question) return;
+      submitBtn.disabled = true;
+      clearEl(resultEl);
+      const loading = document.createElement("div");
+      loading.className = "empty";
+      loading.textContent = "Retrieving and generating answer...";
+      resultEl.appendChild(loading);
+
+      try {
+        const res = await fetch("/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question,
+            product: productEl.value || null,
+            doc_type: docTypeEl.value || null,
+            mode: modeEl.value,
+            top_k: Number(topKEl.value) || 5
+          })
+        });
+        const data = await res.json();
+        renderResponse(data);
+      } catch (err) {
+        renderResponse({ status: "error", answer: "Request failed. Please check the server.", citations: [], retrieved: [] });
+      } finally {
+        submitBtn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

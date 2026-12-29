@@ -1,0 +1,27 @@
+type,question,expected_answer,source
+direct,How much storage does CloudVault Free include?,5 GB,cloudvault guide s2; CV-01
+direct,What does error HH-33 mean?,Device limit reached,homehub guide s8
+paraphrase,The lamp on my hub is flashing orange. What is wrong?,No internet; local automations still run,HHQ-02; homehub guide s3.2
+table,What is the max file size on Business?,250 GB (10 GB via web uploader),cloudvault guide s2
+table,How many casual leave days do contract staff get?,4,peopledesk guide s2.1
+multi-hop,Can a Plus user upload a 20 GB file in the browser?,"No, web limit is 10 GB; use desktop client",cloudvault guide s2
+multi-hop,A Plus user deleted a file 45 days ago. Can it be restored?,"No, Plus trash retention is 30 days","cloudvault guide s2, s6.1"
+version,How long did CloudVault 2.x keep Plus trash?,60 days,cloudvault guide s7
+version,What hash did PayFlow v1 webhooks use?,HMAC-SHA1,payflow guide s8
+ambiguous,How do I reset it?,Should ask which product or what to reset,none
+disambiguation,What is the retention period for history on HomeHub without a subscription?,"7 days, local",homehub guide s6
+numeric,What is the INR value of amount 125000 in PayFlow?,"INR 1,250.00",payflow guide s1
+conditional,Is a receipt needed for a INR 500 meal?,"Yes, above INR 300",peopledesk guide s4
+cross-doc,Compare default history retention in CloudVault Free and HomeHub without a subscription.,Both 7 days (CloudVault version history; HomeHub local event history),cloudvault guide s2; homehub guide s6
+unanswerable,What is the price of the CloudVault Plus plan?,Not in the documents,none
+unanswerable,Does HomeHub work with solar panels?,Not in the documents,none
+unanswerable,What is Lumenor's international hotel limit?,Not in the documents (only domestic),none
+false premise,How do I turn on SMS two-factor in CloudVault 3.2?,It was removed; use authenticator app or security key,"cloudvault guide s3.2, s7"
+direct,What does SI-31 mean?,Out of memory,shipit guide s8
+multi-hop,Can I release to production on Sunday with a colleague approval?,"No, frozen; emergency needs on-call lead",shipit guide s5
+table,What is the default memory per ShipIt replica?,512 MB,shipit guide s3
+disambiguation,How long does a SwiftCart refund take?,5 to 7 working days after inspection,SC-09
+conditional,Is SkyLine flight change free on Flex?,"No change fee, fare difference applies",SK-08
+paraphrase,"Someone stole my bank card, what now?",Block it in the app or by phone,UB-01
+unanswerable,What is the Greenfield MBA tuition fee?,Not in the documents,none
+multi-hop,Are accident related dental costs covered in the first week of a SecureLife policy?,"Yes, accidents from day one and dental after accident","SL-02, SL-03"
